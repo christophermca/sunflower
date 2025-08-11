@@ -20,6 +20,7 @@ import android.app.Activity
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.runtime.Composable
+import android.util.Log
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.app.ShareCompat
 import androidx.navigation.NavHostController
@@ -30,6 +31,7 @@ import com.google.samples.apps.sunflower.R
 import com.google.samples.apps.sunflower.compose.gallery.GalleryScreen
 import com.google.samples.apps.sunflower.compose.home.HomeScreen
 import com.google.samples.apps.sunflower.compose.plantdetail.PlantDetailsScreen
+import com.newrelic.agent.android.NewRelic
 
 @Composable
 fun SunflowerApp() {
@@ -48,6 +50,8 @@ fun SunFlowerNavHost(
         composable(route = Screen.Home.route) {
             HomeScreen(
                 onPlantClick = {
+                    Log.i("Sunflower", "Plant Clicked")
+                    NewRelic.recordCustomEvent("plant_clicked", mapOf("plant_name" to it.name))
                     navController.navigate(
                         Screen.PlantDetail.createRoute(
                             plantId = it.plantId
@@ -80,11 +84,15 @@ fun SunFlowerNavHost(
         ) {
             GalleryScreen(
                 onPhotoClick = {
+
                     val uri = Uri.parse(it.user.attributionUrl)
                     val intent = Intent(Intent.ACTION_VIEW, uri)
+                    Log.i("Sunflower", "photo clicked")
+
                     activity.startActivity(intent)
                 },
                 onUpClick = {
+                    Log.i("Sunflower", "Gallery-Up-Arrow Clicked")
                     navController.navigateUp()
                 })
         }

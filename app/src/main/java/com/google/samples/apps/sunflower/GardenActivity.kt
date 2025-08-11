@@ -23,12 +23,18 @@ import androidx.activity.enableEdgeToEdge
 import com.google.samples.apps.sunflower.compose.SunflowerApp
 import com.google.samples.apps.sunflower.ui.SunflowerTheme
 import dagger.hilt.android.AndroidEntryPoint
+import com.newrelic.agent.android.NewRelic
 
 @AndroidEntryPoint
 class GardenActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        NewRelic
+            .withApplicationToken("AA98d0bba8eecd0aa92f34e3dc9f4eb26c2fec2603-NRMA")
+            .usingCollectorAddress("staging-mobile-collector.newrelic.com")
+            .usingCrashCollectorAddress("staging-mobile-crash.newrelic.com")
+            .start(this.getApplicationContext())
 
         // Displaying edge-to-edge
         enableEdgeToEdge()

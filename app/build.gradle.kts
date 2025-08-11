@@ -20,6 +20,7 @@ plugins {
   alias(libs.plugins.ksp)
   alias(libs.plugins.hilt)
   alias(libs.plugins.compose.compiler)
+  id("newrelic")
 }
 
 android {
@@ -124,6 +125,7 @@ dependencies {
   implementation(libs.hilt.android)
   implementation(libs.hilt.navigation.compose)
   implementation(libs.androidx.profileinstaller)
+  implementation("com.newrelic.agent.android:android-agent:7.6.7")
 
   // Compose
   implementation(platform(libs.androidx.compose.bom))
@@ -159,6 +161,7 @@ dependencies {
   androidTestImplementation(libs.hilt.android.testing)
   androidTestImplementation(libs.accessibility.test.framework)
   androidTestImplementation(libs.kotlinx.coroutines.test)
+
   testImplementation(libs.junit)
 }
 
