@@ -21,7 +21,7 @@ plugins {
 
 android {
     compileSdk rootProject.compileSdkVersion
-
+    namespace = 'com.google.samples.apps.sunflower'
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_1_8
         targetCompatibility = JavaVersion.VERSION_1_8
